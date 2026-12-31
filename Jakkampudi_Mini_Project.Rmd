@@ -1,0 +1,97 @@
+---
+title: "Mini Project - Factors of Cats and their Ailments "
+author: "Pooja Jakkampudi"
+date: "`r Sys.Date()`"
+output:
+  word_document: default
+  html_document: default
+---
+
+## 1 Background
+
+I plan to address the question: Do habitat location, age, and sex of the cats affect whether they have an ailment like Feline Panleukopenia (FP)? All three sources from the bibliography suggest that there is a relationship between location and age of the cat’s life and whether they get Feline Panleukopenia. My hypothesis is that there is a relationship between all these factors (individually) and whether the cat has an ailment. The previous work about cat data from rural West Virginia contains information about the location of habitat of the cats, the age of the cats, and the sex of the cats. All three of the columns will help in the analysis to ultimately answer the main question. We can ask if habitat location affects whether the cat has an ailment. Does age affect if the cat has an ailment? What age group/range have the greatest number of cats with an ailment? Does habitat location, sex and age, affect if the cat has an ailment?
+
+## 2 Methods
+
+For the cat's data (cat_data), I plotted the habitat versus the ailment to see if there is a habitat that the ailments prefer. I will also plot the age of the cats versus the how many have an ailment to see whether there the age of the cat has on if the cat has an ailment or not. Another plot that will be useful is to see whether if the sex of the cat determines higher rates of an ailment or not. Using a stacked bar graph allows for easy interpretation, so I will be using this type of graph for all my visualizations in the results.
+
+```{r}
+
+# Importing libraries
+
+library(ggplot2)
+library(readr)
+library(tidyverse)
+library('RColorBrewer')
+library(readxl)
+
+```
+
+```{r}
+# This is the data that was used (will be refered to as cat_data)
+# The data is from rural West Virginia 
+
+cat_data <- read_excel('afobc_data_24.xlsx')
+cat_data
+```
+
+# Habitat versus ailment
+
+```{r}
+# Habitat is the independent variable
+# Ailment is the dependent variable
+  # Whether the cat lives in a certain place may determine if they have an 
+      # ailment 
+ggplot(data = cat_data) + 
+# The fill is for us to fill by ailment
+  # This will allow us to easier read how many cats that fit a category either
+      # have an ailment or don't have an ailment 
+  geom_bar(mapping = aes(x=Habitat, fill = Ailment))
+
+```
+
+Figure 1. Stacked bar graph of location of habitat, categorized by how many have an ailment. We notice that there are significantly more cats outside, this is also the group that has the greatest number of cats with an ailment.
+
+The graph shows that outdoor cats tend to have ailments, the next closest being hoarding cats. This is because there are higher diseases outside that the cats can be exposed to, ultimately increasing the likelihood of having a disease.
+
+# Age versus Ailment
+
+```{r}
+# The x-axis is age because we want to see how age affects if the cat has an 
+  # ailment. 
+# Age is the independent variable
+# Ailment is the dependent variable 
+ggplot(data = cat_data) + 
+  geom_bar(mapping = aes(x=Age, fill = Ailment))
+```
+
+Figure 2. Stacked bar graph of age, categorized by how many have an ailment. There seems to be a lot of cats that are neonate, kittens, or adults that have an ailment.
+
+Although previous studies suggest that age is a factor for whether the cat has an ailment or not, this data suggests otherwise. There doesn't appear to be a relationship between the age of the cats and whether they have an ailment.
+
+# Sex versus Ailment
+
+```{r}
+# Sex is the independent variable (and will be the x-axis)
+# Ailment is the dependent variable
+ggplot(data = cat_data) + 
+  geom_bar(mapping = aes(x=Sex, fill = Ailment))
+```
+
+Figure 3. Stacked bar graph of sex of the cats, categorized by how many have an ailment. There is a proportional number of cats that have an ailment and cats that don't have an ailment in each category of sex.
+
+There isn't a correlation between the sex of the cats and whether they have an ailment.
+
+## 4 Conclusions
+
+Depending on the factor, there can be a correlation with whether the cats have an ailment. We learned that the habitat location does correlate to whether the cat has an ailment, like Feline Panleukopenia (FP). Age does appear to be a factor on whether the cat has an ailment or not. There were a lot of cats that were in the neonate stage, these cats had the highest number with ailments, kittens and adult cats following with almost a proportional amount that have an ailment and don't have an ailment. There doesn't appear to be a correlation between the sex of the cat and if they got an ailment. When looking at females there are more female cats accounted for, but there is a proportional amount that have an ailment and a proportional amount that don't. The same applies for male cats, ultimately suggesting that there is no relationship between sex and having an ailment.
+
+The data supports part of my hypothesis as there is a relationship between the habitat location and age. However, there is no relationship between the sex of the cat and whether the cat has an ailment. We were able to address the research question by plotting the variables,through stacked bar plots, to validate whether there is a relationship. The limitation in this work is that the ailment, Feline Panleukopenia, isn’t studied specifically. There are only a few data points that are specific to FP, which acts as a limitation. This is why we will be looking at ailments in general.
+
+## 5 Citations
+
+Jakel V;Cussler K;Hanschmann KM;Truyen U;König M;Kamphuis E;Duchow K; (n.d.). Vaccination against feline panleukopenia: Implications from a field study in Kittens. BMC veterinary research. <https://pubmed.ncbi.nlm.nih.gov/22613093/>
+
+Rehme T;Hartmann K;Truyen U;Zablotski Y;Bergmann M; (n.d.). Feline panleukopenia outbreaks and risk factors in cats in animal shelters. Viruses. <https://pubmed.ncbi.nlm.nih.gov/35746719/>
+
+VR;, B. (n.d.). Feline panleukopenia: A re-emergent disease. The Veterinary clinics of North America. Small animal practice. <https://pubmed.ncbi.nlm.nih.gov/30967253/>
